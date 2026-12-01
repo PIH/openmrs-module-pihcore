@@ -68,7 +68,7 @@
         <eventVersion>4.0.0</eventVersion>
         <fhir2Version>4.4.0-SNAPSHOT</fhir2Version>
         <growthChartVersion>2.1.0</growthChartVersion>
-        <htmlformentryVersion>7.3.0</htmlformentryVersion>
+        <htmlformentryVersion>7.4.0-SNAPSHOT</htmlformentryVersion>
         <htmlformentryuiVersion>3.4.0-SNAPSHOT</htmlformentryuiVersion>
         <htmlwidgetsVersion>2.0.1</htmlwidgetsVersion>
         <idgenVersion>6.0.0-SNAPSHOT</idgenVersion>
