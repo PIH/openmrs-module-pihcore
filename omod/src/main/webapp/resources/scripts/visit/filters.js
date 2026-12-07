@@ -178,7 +178,22 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
     //                  "obs:{mode: 'value'}"  --> returns just the value for the obs
     //                  "obs:{appendComma:true}"  --> appends a comma *if the obs has a value*
     //                  "obs:'value'"  --> shortcut for ""obs:{mode: 'value'}"
-    .filter("obs", [ "omrsDisplayFilter", function(displayFilter) {
+    // Free-text values are saved HTML-encoded (e.g. "a &lt; b"), because the legacyui XSS filter encodes
+    // every POST. Templates show values with {{ }}, which escapes them again, so the entities would be
+    // displayed literally. This decodes one level of entities; {{ }} still escapes the result, so any
+    // markup in it is shown as text, not rendered (UHM-9691)
+    .filter("decodeHtmlEntities", [function() {
+        var textarea = document.createElement("textarea");
+        return function(text) {
+            if (typeof text !== "string" || text.indexOf("&") < 0) {
+                return text;
+            }
+            textarea.innerHTML = text;
+            return textarea.value;
+        }
+    }])
+
+    .filter("obs", [ "omrsDisplayFilter", "decodeHtmlEntitiesFilter", function(displayFilter, decodeHtmlEntities) {
         return function(obs, options) {
 
             if (!obs) {
@@ -194,10 +209,10 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
             if (obs.groupMembers) {
                 ret += _.map(obs.groupMembers, function (member) {
                     // return displayFilter(member.valueCodedName ? member.valueCodedName : member.value);
-                    return displayFilter(member.value);
+                    return decodeHtmlEntities(displayFilter(member.value));
                 }).join(", ");
             } else {
-                ret += displayFilter(obs.value);
+                ret += decodeHtmlEntities(displayFilter(obs.value));
             }
 
             if (options != undefined && options['appendComma']) {
