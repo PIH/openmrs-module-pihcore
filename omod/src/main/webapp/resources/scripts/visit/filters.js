@@ -178,10 +178,12 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
     //                  "obs:{mode: 'value'}"  --> returns just the value for the obs
     //                  "obs:{appendComma:true}"  --> appends a comma *if the obs has a value*
     //                  "obs:'value'"  --> shortcut for ""obs:{mode: 'value'}"
-    // Free-text values are saved HTML-encoded (e.g. "a &lt; b"), because the legacyui XSS filter encodes
-    // every POST. Templates show values with {{ }}, which escapes them again, so the entities would be
-    // displayed literally. This decodes one level of entities; {{ }} still escapes the result, so any
-    // markup in it is shown as text, not rendered (UHM-9691)
+    // Free-text values are saved HTML-encoded (e.g. "a &lt; b"). Templates show values with {{ }}, which escapes
+    // them again, so the entities would be displayed literally. This decodes one level of entities; {{ }} still
+    // escapes the result, so any markup in it is shown as text, not rendered (UHM-9691).
+    // It uses the browser's HTML parser: a <textarea>'s content is parsed as text, so character references
+    // are decoded but no elements are created (unlike a <div>, where e.g. <img onerror> would run). See
+    // "escapable raw text elements": https://html.spec.whatwg.org/multipage/syntax.html#escapable-raw-text-elements
     .filter("decodeHtmlEntities", [function() {
         var textarea = document.createElement("textarea");
         return function(text) {
