@@ -19,7 +19,7 @@
 
     <p ng-show="ord.instructions" class="aligned">
         <label>${ui.message("labtrackingapp.instructionslabel")}</label>
-        <span class="value">{{ ord.instructions }}</span>
+        <span class="value">{{ ord.instructions | decodeHtmlEntities }}</span>
     </p>
 
     <p ng-show="ord.clinicalHistory" class="aligned">

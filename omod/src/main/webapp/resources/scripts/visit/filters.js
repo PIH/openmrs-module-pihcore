@@ -353,7 +353,7 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
         }
     })
 
-    .filter("diagnosisShort", [ "omrsDisplayFilter", "Concepts", function(displayFilter, Concepts) {
+    .filter("diagnosisShort", [ "omrsDisplayFilter", "Concepts", "decodeHtmlEntitiesFilter", function(displayFilter, Concepts, decodeHtmlEntities) {
         return function(group) {
             if (!group) {
                 return "";
@@ -369,11 +369,11 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
             var nonCoded = _.find(group.groupMembers, function(it) {
                 return it.concept.uuid == Concepts.nonCodedDiagnosis.uuid;
             });
-            return nonCoded ? nonCoded.value : null;
+            return nonCoded ? decodeHtmlEntities(nonCoded.value) : null;
         }
     }])
 
-    .filter("diagnosisLong", [ "omrsDisplayFilter", "Concepts", function(displayFilter, Concepts) {
+    .filter("diagnosisLong", [ "omrsDisplayFilter", "Concepts", "decodeHtmlEntitiesFilter", function(displayFilter, Concepts, decodeHtmlEntities) {
         return function(group) {
             if (!group) {
                 return "";
@@ -400,7 +400,7 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
                 returnStr = displayFilter(coded.value);
             }
             else if(nonCoded) {
-                returnStr = nonCoded.value;
+                returnStr = decodeHtmlEntities(nonCoded.value);
             }
             else {
                 return null;
