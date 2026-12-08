@@ -65,7 +65,7 @@
     </p>
     <p class="aligned">
         <label>${ui.message("labtrackingapp.instructionslabel")}</label>
-        <span ng-repeat="ord in encounter.orders"><span class="value">{{ ord.instructions }}</span></span>
+        <span ng-repeat="ord in encounter.orders"><span class="value">{{ ord.instructions | decodeHtmlEntities }}</span></span>
     </p>
     <p class="aligned">
         <label>${ui.message("labtrackingapp.clinicalhistorylabel")}</label>

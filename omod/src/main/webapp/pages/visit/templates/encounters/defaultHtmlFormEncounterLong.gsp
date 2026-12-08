@@ -14,7 +14,7 @@
         <span ng-repeat="field in section.activeFields" class="aligned">
             <p ng-show="field.value" class="aligned">
                 <label>{{ field.name }}</label>
-                <span class="obs-value">{{ field.value }}</span>
+                <span class="obs-value">{{ field.value | decodeHtmlEntities }}</span>
             </p>
         </span>
     </span>
@@ -22,12 +22,12 @@
     <span ng-repeat="field in templateModel.fields" class="aligned">
         <p ng-show="field.value" class="aligned">
             <label>{{ (\$index == 0 || field.name != templateModel.fields[\$index-1].name) ? field.name : '' }}</label>
-            <span class="obs-value">{{ field.value }}</span>
+            <span class="obs-value">{{ field.value | decodeHtmlEntities }}</span>
         </p>
         <span ng-repeat="childField in field.fields" class="aligned">
             <p ng-show="childField.value" class="aligned">
                 <label>{{ (\$index == 0 || childField.name != field.fields[\$index-1].name) ? childField.name : '' }}</label>
-                <span class="obs-value">{{ childField.value }}</span>
+                <span class="obs-value">{{ childField.value | decodeHtmlEntities }}</span>
             </p>
         </span>
     </span>

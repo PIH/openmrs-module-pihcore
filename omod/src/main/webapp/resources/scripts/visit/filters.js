@@ -178,7 +178,24 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
     //                  "obs:{mode: 'value'}"  --> returns just the value for the obs
     //                  "obs:{appendComma:true}"  --> appends a comma *if the obs has a value*
     //                  "obs:'value'"  --> shortcut for ""obs:{mode: 'value'}"
-    .filter("obs", [ "omrsDisplayFilter", function(displayFilter) {
+    // Free-text values are saved HTML-encoded (e.g. "a &lt; b"). Templates show values with {{ }}, which escapes
+    // them again, so the entities would be displayed literally. This decodes one level of entities; {{ }} still
+    // escapes the result, so any markup in it is shown as text, not rendered (UHM-9691).
+    // It uses the browser's HTML parser: a <textarea>'s content is parsed as text, so character references
+    // are decoded but no elements are created (unlike a <div>, where e.g. <img onerror> would run). See
+    // "escapable raw text elements": https://html.spec.whatwg.org/multipage/syntax.html#escapable-raw-text-elements
+    .filter("decodeHtmlEntities", [function() {
+        var textarea = document.createElement("textarea");
+        return function(text) {
+            if (typeof text !== "string" || text.indexOf("&") < 0) {
+                return text;
+            }
+            textarea.innerHTML = text;
+            return textarea.value;
+        }
+    }])
+
+    .filter("obs", [ "omrsDisplayFilter", "decodeHtmlEntitiesFilter", function(displayFilter, decodeHtmlEntities) {
         return function(obs, options) {
 
             if (!obs) {
@@ -194,10 +211,10 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
             if (obs.groupMembers) {
                 ret += _.map(obs.groupMembers, function (member) {
                     // return displayFilter(member.valueCodedName ? member.valueCodedName : member.value);
-                    return displayFilter(member.value);
+                    return decodeHtmlEntities(displayFilter(member.value));
                 }).join(", ");
             } else {
-                ret += displayFilter(obs.value);
+                ret += decodeHtmlEntities(displayFilter(obs.value));
             }
 
             if (options != undefined && options['appendComma']) {
@@ -336,7 +353,7 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
         }
     })
 
-    .filter("diagnosisShort", [ "omrsDisplayFilter", "Concepts", function(displayFilter, Concepts) {
+    .filter("diagnosisShort", [ "omrsDisplayFilter", "Concepts", "decodeHtmlEntitiesFilter", function(displayFilter, Concepts, decodeHtmlEntities) {
         return function(group) {
             if (!group) {
                 return "";
@@ -352,11 +369,11 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
             var nonCoded = _.find(group.groupMembers, function(it) {
                 return it.concept.uuid == Concepts.nonCodedDiagnosis.uuid;
             });
-            return nonCoded ? nonCoded.value : null;
+            return nonCoded ? decodeHtmlEntities(nonCoded.value) : null;
         }
     }])
 
-    .filter("diagnosisLong", [ "omrsDisplayFilter", "Concepts", function(displayFilter, Concepts) {
+    .filter("diagnosisLong", [ "omrsDisplayFilter", "Concepts", "decodeHtmlEntitiesFilter", function(displayFilter, Concepts, decodeHtmlEntities) {
         return function(group) {
             if (!group) {
                 return "";
@@ -383,7 +400,7 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
                 returnStr = displayFilter(coded.value);
             }
             else if(nonCoded) {
-                returnStr = nonCoded.value;
+                returnStr = decodeHtmlEntities(nonCoded.value);
             }
             else {
                 return null;
