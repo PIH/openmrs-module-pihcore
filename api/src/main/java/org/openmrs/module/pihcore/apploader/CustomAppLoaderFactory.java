@@ -3913,7 +3913,8 @@ public class CustomAppLoaderFactory implements AppFrameworkFactory {
                 PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_CONSULT_NOTE,
                 and(sessionLocationHasTag("Consult Note Location"),
                         visitDoesNotHaveEncounterOfType(LesothoConfigConstants.ENCOUNTERTYPE_LESOTHOTBINTAKE_UUID),
-                        visitDoesNotHaveEncounterOfType(LesothoConfigConstants.ENCOUNTERTYPE_LESOTHOTBFOLLOWUP_UUID))));
+                        visitDoesNotHaveEncounterOfType(LesothoConfigConstants.ENCOUNTERTYPE_LESOTHOTBFOLLOWUP_UUID),
+                        not(patientHasPreviousEncounter(LesothoConfigConstants.ENCOUNTERTYPE_LESOTHOTBINTAKE_UUID)))));
 
         extensions.add(visitAction(CustomAppLoaderConstants.Extensions.LESOTHO_TB_FOLLOWUP_VISIT_ACTION,
                 "ui.i18n.EncounterType.name." + LesothoConfigConstants.ENCOUNTERTYPE_LESOTHOTBFOLLOWUP_UUID,
