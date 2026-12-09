@@ -185,6 +185,27 @@ angular.module('constants', [])
         otherNonCoded: {
             uuid: "3cee7fb4-26fe-102b-80cb-0017a47871b2"
         },
+        hivTestResult: { // CIEL:159427
+            uuid: "3ce17cec-26fe-102b-80cb-0017a47871b2"
+        },
+        hivDisease: { // CIEL:138405
+            uuid: "138405AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        mentalDisorder: { // CIEL:134337
+            uuid: "134337AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        sickleCellDisease: { // CIEL:117703
+            uuid: "117703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        gestationalHypertension: { // CIEL:113859
+            uuid: "113859AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        preeclampsia: { // PIH:47
+            uuid: "3ccc97a0-26fe-102b-80cb-0017a47871b2"
+        },
+        eclampsia: { // PIH:Eclampsia
+            uuid: "43223694-5bbb-4cff-8f2f-0ba5efed8e04"
+        },
         currentMedications: {
             uuid: "20966786-903b-4ca7-9aa3-159c3ee4458a"
         },
