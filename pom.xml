@@ -56,8 +56,8 @@
         <appointmentschedulinguiVersion>2.0.0</appointmentschedulinguiVersion>
         <appuiVersion>1.18.0</appuiVersion>
         <attachmentsVersion>4.1.1-SNAPSHOT</attachmentsVersion>
-        <authenticationVersion>2.6.0-SNAPSHOT</authenticationVersion>
-        <authenticationuiVersion>1.5.0-SNAPSHOT</authenticationuiVersion>
+        <authenticationVersion>2.6.0</authenticationVersion>
+        <authenticationuiVersion>1.5.0</authenticationuiVersion>
         <bedmanagementVersion>7.3.0-SNAPSHOT</bedmanagementVersion>
         <calculationVersion>2.0.0</calculationVersion>
         <coreappsVersion>4.1.0-SNAPSHOT</coreappsVersion>
