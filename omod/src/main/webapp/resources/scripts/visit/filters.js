@@ -149,6 +149,21 @@ angular.module("filters", [ "uicommons.filters", "constants", "encounterTypeConf
         }
     }])
 
+    // new orders (action NEW) in the list, excluding any discontinued by a DISCONTINUE order in the same list
+    // (eg. an order checked and then unchecked when editing the same encounter)
+    .filter("newOrdersNotDiscontinued", [function() {
+        return function(listOfOrders) {
+            var discontinuedUuids = _.map(_.filter(listOfOrders, function(candidate) {
+                return candidate.action === 'DISCONTINUE' && candidate.previousOrder;
+            }), function(discontinueOrder) {
+                return discontinueOrder.previousOrder.uuid;
+            });
+            return _.filter(listOfOrders, function(candidate) {
+                return candidate.action === 'NEW' && _.indexOf(discontinuedUuids, candidate.uuid) < 0;
+            });
+        }
+    }])
+
     .filter("primaryCareExam", ["Concepts", "PrimaryCareExamConcepts", function (Concepts, PrimaryCareExamConcepts) {
         return function(listOfObs) {
             return _.filter(listOfObs, function (candidate) {

@@ -664,6 +664,9 @@ angular.module('constants', [])
     .value('OrderTypes', {
         drugOrder: {
             uuid: "131168f4-15f5-102d-96e4-000c29c2a5d7"
+        },
+        radiologyTestOrder: {
+            uuid: "5a3a8d2e-97c3-4797-a6a8-5417e6e699ec"
         }
     })
     .value('VisitTypes', {
