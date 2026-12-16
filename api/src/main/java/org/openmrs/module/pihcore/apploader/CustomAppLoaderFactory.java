@@ -2589,6 +2589,15 @@ public class CustomAppLoaderFactory implements AppFrameworkFactory {
             extensions.add(pacuFollowup);
             extensions.add(cloneAsPregnancyVisitAction(pacuFollowup));
 
+            // SL-1498: all patients, at Surgery Note locations; not cloned to the pregnancy dashboard
+            extensions.add(visitAction(CustomAppLoaderConstants.Extensions.SURGICAL_SAFETY_CHECKLIST_ACTION,
+                    "pih.task.surgicalSafetyChecklist",
+                    "fas fa-fw fa-clipboard-check",
+                    "link",
+                    enterStandardHtmlFormLink(PihCoreUtil.getFormResource("surgicalSafetyChecklist.xml")),
+                    PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_SURGICAL_NOTE,
+                    sessionLocationHasTag("Surgery Note Location")));
+
             Extension ancProgress = visitAction(CustomAppLoaderConstants.Extensions.ANC_PROGRESS_ACTION,
                     "pih.task.ancProgress",
                     "fas fa-fw fa-baby",
