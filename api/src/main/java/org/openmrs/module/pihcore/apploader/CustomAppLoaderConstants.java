@@ -247,6 +247,7 @@ public class CustomAppLoaderConstants {
         public static final String NICU_TRIAGE_ACTION = "pih.form.nicuTriage";
         public static final String NICU_BALLARD_SCORE_ACTION = "pih.form.ballardScore";
         public static final String PACU_FOLLOWUP_ACTION = "pih.form.pacuFollowup";
+        public static final String SURGICAL_SAFETY_CHECKLIST_ACTION = "pih.form.surgicalSafetyChecklist";
         public static final String OB_GYN_VISIT_ACTION = "pih.form.obGyn";
         public static final String MENTAL_HEALTH_VISIT_ACTION = "pih.form.mentalHealth";
         public static final String MENTAL_HEALTH_INTAKE_VISIT_ACTION = "pih.form.mentalHealthIntake";
@@ -524,6 +525,7 @@ public class CustomAppLoaderConstants {
             Extensions.NEWBORN_REFERRAL_ACTION,
             Extensions.NICU_TRIAGE_ACTION,
             Extensions.PACU_FOLLOWUP_ACTION,
+            Extensions.SURGICAL_SAFETY_CHECKLIST_ACTION,
             Extensions.OB_GYN_VISIT_ACTION,
             Extensions.MENTAL_HEALTH_VISIT_ACTION,
             Extensions.MENTAL_HEALTH_INTAKE_VISIT_ACTION,
