@@ -44,6 +44,10 @@ public class SetOrderAutoExpireDateAction implements CustomFormSubmissionAction 
                     }
                 }
             }
+            // Flush while autoExpireDate is still mutable for this thread.  Otherwise the change is flushed later
+            // in the form-submission transaction (eg. at commit), after the mutable properties are removed, and the
+            // ImmutableOrderInterceptor rejects it: "Editing the fields [autoExpireDate] on Order is not allowed"
+            Context.flushSession();
         }
         finally {
             ioi.removeMutablePropertiesForThread();
