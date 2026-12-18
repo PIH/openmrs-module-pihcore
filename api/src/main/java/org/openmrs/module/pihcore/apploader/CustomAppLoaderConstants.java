@@ -147,7 +147,6 @@ public class CustomAppLoaderConstants {
         public static final String RADIOLOGY_APP = "radiology.app";
         public static final String RADIOLOGY_ORDERS_APP = "radiology.orders.app";
 
-        public static final String COHORT_BUILDER_APP = "cohortBuilder.app";
 
         public static final String PERU_LAB_ORDERS_ANALYSIS_REQUESTS = "peru.labOrdersAnalysisRequests.app";
 
@@ -270,8 +269,6 @@ public class CustomAppLoaderConstants {
         public static final String PRESCRIPTION_VISIT_ACTION = "pih.form.prescription";
         public static final String ED_TRIAGE_VISIT_ACTION = "edtriageapp.edTriageNote";
         public static final String ORDER_LAB_VISIT_ACTION = "labtrackingapp.orderLab";
-        public static final String CHEMO_ORDERING_VISIT_ACTION = "oncology.orderChemo";
-        public static final String CHEMO_RECORDING_VISIT_ACTION = "oncology.recordChemo";
         public static final String MEXICO_CONSULT_ACTION = "pih.mexicoConsult";
         public static final String MEXICO_CLINICAL_HISTORY_ACTION = "pih.mexicoClinicalHistory";
         public static final String SIERRA_LEONE_OUTPATIENT_INITIAL_VISIT_ACTION = "pih.sierraLeone.outpatient.initial";
@@ -410,7 +407,6 @@ public class CustomAppLoaderConstants {
             Apps.ED_TRIAGE,
             Apps.ED_TRIAGE_QUEUE,
             Apps.CHW_MGMT,
-            Apps.COHORT_BUILDER_APP,
             Apps.J9_REFERRALS,
             Apps.MY_ACCOUNT,
             Apps.SYSTEM_ADMINISTRATION,
@@ -464,7 +460,6 @@ public class CustomAppLoaderConstants {
             Extensions.MERGE_VISITS_OVERALL_ACTION,
             Extensions.REGISTRATION_SUMMARY_OVERALL_ACTION,
             Extensions.PATIENT_DOCUMENTS_OVERALL_ACTION,
-            Extensions.CHEMO_ORDERING_VISIT_ACTION,
             Extensions.EDIT_PATIENT_DEMOGRAPHICS,
             Extensions.EDIT_PATIENT_CONTACT_INFO,
             Extensions.CHART_SEARCH_OVERALL_ACTION,
@@ -548,7 +543,6 @@ public class CustomAppLoaderConstants {
             Extensions.ONCOLOGY_CONSULT_NOTE_VISIT_ACTION,
             Extensions.ONCOLOGY_TREATMENT_PLAN_ACTION,
             Extensions.CHEMOTHERAPY_VISIT_ACTION,
-            Extensions.CHEMO_RECORDING_VISIT_ACTION,
             Extensions.COVID19_INITIAL_VISIT_ACTION,
             Extensions.COVID19_FOLLOWUP_VISIT_ACTION,
             Extensions.COVID19_DISCHARGE_VISIT_ACTION,
@@ -620,14 +614,6 @@ public class CustomAppLoaderConstants {
             Extensions.HIV_ZL_FOLLOWUP_VISIT_ACTION + ".hiv",
             Extensions.HIV_ZL_DISPENSING_VISIT_ACTION + ".hiv",
             Extensions.VITALS_CAPTURE_VISIT_ACTION + ".hiv");
-
-    public static final List<String> ONCOLOGY_VISIT_ACTIONS_ORDER = Arrays.asList(
-            Extensions.CHEMO_RECORDING_VISIT_ACTION + "oncology"
-    );
-
-    public static final List<String> ONCOLOGY_OVERALL_ACTIONS_ORDER = Arrays.asList(
-            Extensions.CHEMO_ORDERING_VISIT_ACTION + ".oncology"
-    );
 
     public static final List<String> AWAITING_ADMISSION_ACTIONS_ORDER = Arrays.asList(
             Extensions.ADMISSION_FORM_AWAITING_ADMISSION_ACTION,

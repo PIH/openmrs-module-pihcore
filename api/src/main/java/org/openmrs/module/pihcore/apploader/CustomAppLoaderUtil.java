@@ -362,11 +362,6 @@ public class CustomAppLoaderUtil {
                 PihEmrConfigConstants.PROGRAM_INFANT_UUID + ".visitActions", CustomAppLoaderConstants.INFANT_VISIT_ACTIONS_ORDER.indexOf(id), null);
     }
 
-    static public Extension oncologyVisitAction(String id, String label, String icon, String type, String urlOrScript, String privilege, String require) {
-        return  extension(id, label, icon, type, urlOrScript, privilege, require,
-                PihEmrConfigConstants.PROGRAM_ONCOLOGY_UUID + ".overallActions", CustomAppLoaderConstants.ONCOLOGY_VISIT_ACTIONS_ORDER.indexOf(id), null);
-    }
-
     static public Extension cloneAsHivVisitAction(Extension ext) {
         return hivVisitAction(ext.getId() + ".hiv", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
                 ext.getRequiredPrivilege(), ext.getRequire());
@@ -384,11 +379,6 @@ public class CustomAppLoaderUtil {
 
     static public Extension cloneAsInfantVisitAction(Extension ext) {
         return infantVisitAction(ext.getId() + ".infant", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
-                ext.getRequiredPrivilege(), ext.getRequire());
-    }
-
-    static public Extension cloneAsOncologyVisitAction(Extension ext) {
-        return oncologyVisitAction(ext.getId() + ".oncology", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
                 ext.getRequiredPrivilege(), ext.getRequire());
     }
 
@@ -417,11 +407,6 @@ public class CustomAppLoaderUtil {
                 PihEmrConfigConstants.PROGRAM_INFANT_UUID + ".overallActions", 1, null);
     }
 
-    static public Extension oncologyOverallAction(String id, String label, String icon, String type, String urlOrScript, String privilege, String require) {
-        return  extension(id, label, icon, type, urlOrScript, privilege, require,
-                PihEmrConfigConstants.PROGRAM_ONCOLOGY_UUID + ".overallActions", CustomAppLoaderConstants.ONCOLOGY_OVERALL_ACTIONS_ORDER.indexOf(id), null);
-    }
-
     static public Extension cloneAsHivOverallAction(Extension ext) {
         return hivOverallAction(ext.getId() + ".hiv", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
                 ext.getRequiredPrivilege(), ext.getRequire());
@@ -439,11 +424,6 @@ public class CustomAppLoaderUtil {
 
     static public Extension cloneAsInfantOverallAction(Extension ext) {
         return infantOverallAction(ext.getId() + ".infant", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
-                ext.getRequiredPrivilege(), ext.getRequire());
-    }
-
-    static public Extension cloneAsOncologyOverallAction(Extension ext) {
-        return oncologyOverallAction(ext.getId() + ".oncology", ext.getLabel(), ext.getIcon(), ext.getType(), ext.getType().equals("link") ? ext.getUrl() : ext.getScript(),
                 ext.getRequiredPrivilege(), ext.getRequire());
     }
 

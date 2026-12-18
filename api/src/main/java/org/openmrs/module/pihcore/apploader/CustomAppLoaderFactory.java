@@ -71,8 +71,6 @@ import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsHi
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsHivVisitAction;
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsInfantVisitAction;
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsMchVisitAction;
-import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsOncologyOverallAction;
-import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsOncologyVisitAction;
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.cloneAsPregnancyVisitAction;
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.configExtension;
 import static org.openmrs.module.pihcore.apploader.CustomAppLoaderUtil.containsExtension;
@@ -441,14 +439,6 @@ public class CustomAppLoaderFactory implements AppFrameworkFactory {
 //        if (config.isComponentEnabled(Components.ORDER_ENTRY)) {
 //            enableOrderEntry();
 //        }
-
-        if (config.isComponentEnabled(Components.COHORT_BUILDER)) {
-            enableCohortBuilder();
-        }
-
-        if (config.isComponentEnabled(Components.CHEMOTHERAPY)) {
-            enableChemotherapy();
-        }
 
         if (config.isComponentEnabled(Components.MCH_FORMS)) {
             enableMCHForms();
@@ -2045,42 +2035,6 @@ public class CustomAppLoaderFactory implements AppFrameworkFactory {
                         or(and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_ONCOLOGY_CONSULT_NOTE), patientHasActiveVisit()),
                                 userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE),
                                 and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE_THIS_PROVIDER_ONLY), patientVisitWithinPastThirtyDays(config))))));
-    }
-
-    public void enableChemotherapy() {
-
-        Extension chemoOrdering = overallAction(CustomAppLoaderConstants.Extensions.CHEMO_ORDERING_VISIT_ACTION,
-                "pih.task.orderChemo",
-                "fas fa-fw fa-pills",
-                "link",
-                "owa/openmrs-owa-oncology/index.html?patientId={{patient.uuid}}/#physicianDashboard",
-                  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_CONSULT_NOTE,
-                and(sessionLocationHasTag("Chemotherapy Location"),
-                        or(and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_CONSULT_NOTE), patientHasActiveVisit()),
-                                userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE),
-                                and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE_THIS_PROVIDER_ONLY), patientVisitWithinPastThirtyDays(config)))));
-
-        extensions.add(chemoOrdering);
-
-        Extension chemoRecording = visitAction(CustomAppLoaderConstants.Extensions.CHEMO_RECORDING_VISIT_ACTION,
-                "pih.task.recordChemo",
-                "fas fa-fw fa-pills",
-                "link",
-                "owa/openmrs-owa-oncology/index.html?patientId={{patient.uuid}}&visitId={{visit.uuid}}/#nurseDashboard",
-                  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_CONSULT_NOTE,
-                and(sessionLocationHasTag("Chemotherapy Location"),
-                        or(and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_ENTER_CONSULT_NOTE), patientHasActiveVisit()),
-                                userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE),
-                                and(userHasPrivilege(  PihEmrConfigConstants.PRIVILEGE_TASK_EMR_RETRO_CLINICAL_NOTE_THIS_PROVIDER_ONLY), patientVisitWithinPastThirtyDays(config)))));
-
-        extensions.add(chemoRecording);
-
-        extensions.add(cloneAsOncologyOverallAction(chemoOrdering));
-        extensions.add(cloneAsOncologyVisitAction(chemoRecording));
-
-        registerTemplateForEncounterType(PihEmrConfigConstants.ENCOUNTERTYPE_CHEMOTHERAPY_SESSION_UUID,
-                findExtensionById(CustomAppLoaderConstants.EncounterTemplates.DEFAULT), "fas fa-fw fa-retweet", true, true,
-                null, PihEmrConfigConstants.ENCOUNTERROLE_CONSULTINGCLINICIAN_UUID);
     }
 
     private void enableLabResults() {
@@ -4130,16 +4084,6 @@ public class CustomAppLoaderFactory implements AppFrameworkFactory {
                 "growthchart/growthCharts.page?patientId={{patient.uuid}}",
                   PihEmrConfigConstants.PRIVILEGE_TASK_VIEW_GROWTH_CHARTS,
                 null));
-    }
-
-    private void enableCohortBuilder() {
-
-        apps.add(addToHomePage(app(CustomAppLoaderConstants.Apps.COHORT_BUILDER_APP,
-                "pih.app.cohortBuilder.label",
-                "fas fa-fw icon-check-in",
-                "owa/cohortbuilder/index.html#/",
-                   PihEmrConfigConstants.PRIVILEGE_APP_COHORT_BUILDER,null)));
-
     }
 
     private void enableHaitiHIVLink() {

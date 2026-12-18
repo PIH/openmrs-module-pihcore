@@ -20,9 +20,7 @@ public class Components {
         public static final String BIOMETRICS_FINGERPRINTS = "biometricsFingerPrints";
         public static final String BMI_ON_CLINICIAN_DASHBOARD = "bmiOnClinicianDashboard";
         public static final String CHECK_IN = "checkIn";
-        public static final String CHEMOTHERAPY = "chemotherapy";
         public static final String CLINICIAN_DASHBOARD = "clinicianDashboard";
-        public static final String COHORT_BUILDER = "cohortBuilder";
         public static final String COMMENT_FORM = "commentForm";
         public static final String CONDITION_LIST = "conditionList";  // a dashboard widget that lists "conditions"
         public static final String CONSULT = "consult";
