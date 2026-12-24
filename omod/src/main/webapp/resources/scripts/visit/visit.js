@@ -1222,6 +1222,16 @@ angular.module("visit", [ "filters", "constants", "encounterTypeConfig", "visitS
                 }
             });
 
+            // the server refuses to delete some encounters (for example, one with a dispensed drug order); show its reason
+            function showDeleteEncounterError(response) {
+                var message = response && response.data && response.data.error && response.data.error.message;
+                if (message) {
+                    // the toast renders HTML, so escape the server's text
+                    message = $('<div>').text(message.replace(/^\[(.*)\]$/, '$1')).html();
+                }
+                emr.errorMessage(message || $filter('translate')('coreapps.error.systemError'));
+            }
+
             $rootScope.$on("request-delete-encounter", function(event, encounter) {
                 ngDialog.openConfirm({
                     showClose: true,
@@ -1237,7 +1247,7 @@ angular.module("visit", [ "filters", "constants", "encounterTypeConfig", "visitS
                     Encounter.delete({uuid: encounter.uuid})
                         .$promise.then(function() {
                             $scope.reloadVisit();
-                        });
+                        }, showDeleteEncounterError);
                 });
             });
 
@@ -1373,7 +1383,7 @@ angular.module("visit", [ "filters", "constants", "encounterTypeConfig", "visitS
                     Encounter.delete({uuid: encounter.uuid})
                       .$promise.then(function() {
                        loadEncounters($scope.patientUuid, $scope.encounterTypeUuid);
-                    });
+                    }, showDeleteEncounterError);
                   });
             }
           }
